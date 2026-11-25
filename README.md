@@ -21,17 +21,11 @@ Der Inky Impression hat vier Tasten (A bis D) an der linken Seite. InkyPi selbst
 
 ## Installieren
 
-Direkt aus diesem Repo auf dem Pi:
-
 ```bash
-git clone https://github.com/leonschwarze/inkypi_tasten
-cd inkypi_tasten
+cd tasten
 sudo bash install.sh
 journalctl -u inkypi-tasten -f        # live mitlesen; Strg+C beendet nur das Mitlesen
 ```
-
-Aktualisieren später: `cd inkypi_tasten && git pull && sudo bash install.sh` (der Dienst wird dabei kurz angehalten und neu gestartet).
-Dieser Dienst läuft **nicht** über `inkypi-update`; es gibt hier keine signierten Tags.
 
 `install.sh` kopiert alles nach `/usr/local/inkypi-tasten/`, prüft mit `--probe` (Einstellungen, Dashboard in der aktiven Playlist, GPIO-Chip) und startet den Dienst.
 
@@ -51,6 +45,10 @@ Der Dienst darf dabei laufen. Die Ausgabe nennt, was passiert ist (`neu`, `hilfe
 - **A zeichnet dasselbe Bild:** Das Dashboard ist älter als 1.49 (Bild-Cache).
 - **„Tasten-Leitungen konnten nicht angefordert werden“:** Läuft noch ein Tastentest oder ein zweiter Dienst? Beenden und neu starten.
 - **„InkyPi nicht erreichbar“:** `systemctl status inkypi.service`.
+
+## Updates
+
+Mit dem signierten Updater des Dashboards (`inkypi-update`, siehe dessen README) kommt eine neue Version nur auf den Pi, wenn du sie freigegeben hast: In `VERSION` in `tasten.py` die Nummer erhöhen, pushen und im Klon `bash ~/InkyPi_Dashboard/aktualisierung/freigeben.sh .` ausführen (setzt das signierte Tag `v<Version>`). Der Pi holt es nachts oder mit `sudo inkypi-update --nur tasten`. Voraussetzung: Die Tasten sind schon installiert (siehe oben) und der Updater eingerichtet. Bis dahin geht weiter `git pull && sudo bash install.sh`.
 
 ## Entfernen
 
