@@ -7,11 +7,11 @@ Der Inky Impression hat vier Tasten (A bis D) an der linken Seite. InkyPi selbst
 | **A** | **Jetzt neu zeichnen** – das Dashboard zeichnet mit frischen Daten, ohne seinen Bild-Cache (dauert etwa eine Minute) |
 | B | nicht belegt |
 | C | nicht belegt |
-| **D** | **Hilfsbild** – Belegung der Tasten, Version, Zustand des Pi; noch einmal D schließt es, sonst nach 3 Minuten |
+| **D** | **Hilfsbild** – Belegung der Tasten, Adresse der Weboberfläche (mit QR-Code), Zeichnen, Updates, Datenquellen, Netz, Dienste, letzter Fehler; noch einmal D schließt es, sonst nach 3 Minuten |
 
 - **Nachts** (im Nachtbild des Dashboards) tun die Tasten nichts.
 - Die **LED** des Boards leuchtet, solange das Display arbeitet. Tasten, die in dieser Zeit gedrückt werden, zählen nicht.
-- Das Hilfsbild gehört zum **Tagesdashboard ab Version 1.49**. Ohne diese Version zeichnet A zwar das Display neu, aber aus dem Bild-Cache (also dasselbe Bild).
+- Das Hilfsbild gehört zum **Tagesdashboard ab Version 1.49** (die Adresse mit QR-Code und die Zusatzzeilen ab 1.50). Ohne diese Version zeichnet A zwar das Display neu, aber aus dem Bild-Cache (also dasselbe Bild).
 
 ## Voraussetzungen
 
