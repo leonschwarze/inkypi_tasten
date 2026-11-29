@@ -8,7 +8,7 @@ Belegung (kurz = unter 1 s, lang = 5 s halten):
   A  kurz  Jetzt neu zeichnen – das Dashboard zeichnet mit frischen Daten, ohne seinen Bild-Cache
      lang  Update jetzt       – startet `inkypi-update` (signiertes Update, wie der Knopf in den Einstellungen)
   B  kurz  Wetterseite        – „Wetter groß“ (Dashboard, seit 1.56); noch einmal B schließt sie, sonst nach 3 Minuten
-  C  (frei)
+  C  kurz  Ruhiges Bild       – Tageskunst mit Wetterkarte (Dashboard, seit 1.57); noch einmal C schließt es, sonst nach 3 Minuten
   D  kurz  Hilfsbild          – Belegung, Version, Zustand des Pi; noch einmal D schließt es, sonst nach 3 Minuten
      lang  Ausschalten        – `systemctl poweroff` (das Ausschaltbild zeigt dann „Bis bald“); die LED bleibt an
 Der lange Druck (seit 1.1): Wer eine Taste länger als 1 s hält, bei dem blinkt die LED – das heißt „langer Druck
@@ -48,7 +48,7 @@ import urllib.request
 from datetime import datetime, timedelta, time as dtime
 from pathlib import Path
 
-VERSION = "1.1"
+VERSION = "1.2"
 INKYPI = Path("/usr/local/inkypi")
 DEVICE_JSON = INKYPI / "src" / "config" / "device.json"
 STATE_FILE = DEVICE_JSON.with_name("tasten_zustand.json")   # muss zu hilfsbild.STATE_FILE im Dashboard passen
@@ -61,6 +61,7 @@ LED_PIN = 13                                # LED des Boards (Pimoroni-Beispiel:
 DEBOUNCE_MS = 20                            # Kontaktprellen
 HILFE_SEKUNDEN = 180                        # muss zu hilfsbild.HILFE_SEKUNDEN im Dashboard passen
 WETTER_SEKUNDEN = 180                       # ebenso hilfsbild.WETTER_SEKUNDEN (Wetterseite, Taste B, seit 1.1)
+RUHIG_SEKUNDEN = 180                        # ebenso hilfsbild.RUHIG_SEKUNDEN (ruhiges Bild, Taste C, seit 1.2)
 LANG_SEKUNDEN = 5                           # so lange hält man für den langen Druck; muss zu hilfsbild.LANG_SEKUNDEN passen
 KURZ_MAX = 1.0                              # s: kürzer = kurzer Druck; ab hier blinkt die LED („langer Druck läuft“)
 BLINK_TAKT = 0.25                           # s, Wechsel der LED beim Warnblinken
@@ -211,10 +212,12 @@ def _http(url, data=None, timeout=10):
 SEITEN = {  # Schlüssel in der Zustandsdatei -> (Name im Protokoll und im Rückgabewort, Dauer in s)
     "hilfe_bis": ("hilfe", "Hilfsbild", lambda: HILFE_SEKUNDEN),
     "wetter_bis": ("wetter", "Wetterseite", lambda: WETTER_SEKUNDEN),
+    "ruhig_bis": ("ruhig", "Ruhiges Bild", lambda: RUHIG_SEKUNDEN),
 }
 BELEGUNG = {   # (Taste, lang?) -> Aktion; alles andere ist nicht belegt
     ("A", False): "neu", ("A", True): "update",
     ("B", False): "wetter",
+    ("C", False): "ruhig",
     ("D", False): "hilfe", ("D", True): "ausschalten",
 }
 
@@ -300,7 +303,7 @@ class Dienst:
     # -- Tasten
     def press(self, letter, lang=False):
         """Aktion einer Taste (lang = 5 s gehalten). Gibt ein Stichwort zurück (fürs Protokoll und die Tests):
-        „neu“, „hilfe-auf“, „hilfe-zu“, „wetter-auf“, „wetter-zu“, „update“, „update-laeuft“, „kein-update“, „aus“,
+        „neu“, „hilfe-auf“, „hilfe-zu“, „wetter-auf“, „wetter-zu“, „ruhig-auf“, „ruhig-zu“, „update“, „update-laeuft“, „kein-update“, „aus“,
         „nacht“, „frei“, „keine-playlist“, „kein-dashboard“, „fehler“."""
         art = "lang" if lang else "kurz"
         aktion = BELEGUNG.get((letter, bool(lang)))
@@ -323,7 +326,7 @@ class Dienst:
             return self._update()
         if aktion == "ausschalten":
             return self._ausschalten()
-        return self._seite("hilfe_bis" if aktion == "hilfe" else "wetter_bis", dash)
+        return self._seite(f"{aktion}_bis", dash)  # „hilfe“ -> hilfe_bis, „wetter“ -> wetter_bis, „ruhig“ -> ruhig_bis
 
     def _neu(self, device, now):
         target = active_instance(device, now)
@@ -590,7 +593,7 @@ def run(dienst_factory=Dienst, mono=time.monotonic):
         halter.vergessen()
 
     log(f"Tasten {VERSION}: A=GPIO {PINS['A']} neu zeichnen/Update, B=GPIO {PINS['B']} Wetter, "
-        f"D=GPIO {PINS['D']} Hilfsbild/Ausschalten – bereit")
+        f"C=GPIO {PINS['C']} ruhiges Bild, D=GPIO {PINS['D']} Hilfsbild/Ausschalten – bereit")
     try:
         while not stop:
             timeout = POLL

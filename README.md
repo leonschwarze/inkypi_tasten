@@ -1,4 +1,4 @@
-# Tasten für InkyPi (Inky Impression 7,3″) – Version 1.1
+# Tasten für InkyPi (Inky Impression 7,3″) – Version 1.2
 
 Der Inky Impression hat vier Tasten (A bis D) an der linken Seite. InkyPi selbst kennt sie nicht. Dieser kleine Dienst läuft **neben** InkyPi, liest die Tasten und spricht InkyPi über dessen Weboberfläche an – genauso wie der Knopf „Display“ dort. Das Display gehört weiter InkyPi.
 
@@ -6,18 +6,18 @@ Der Inky Impression hat vier Tasten (A bis D) an der linken Seite. InkyPi selbst
 |---|---|---|
 | **A** | **Jetzt neu zeichnen** – das Dashboard zeichnet mit frischen Daten, ohne seinen Bild-Cache (dauert etwa eine Minute) | **Update jetzt** – startet das signierte Update (`inkypi-update`), dasselbe wie der Knopf in den Einstellungen |
 | **B** | **Wetterseite „Wetter groß“** – aktuelles Wetter, fünf Tage mit Regen, Sonne und Wind, dazu die Stunden bis morgen; noch einmal B schließt sie, sonst nach 3 Minuten | nicht belegt |
-| C | nicht belegt | nicht belegt |
+| **C** | **Ruhiges Bild** – Tageskunst (jeden Tag ein anderes Muster) mit Wetterkarte unten links; noch einmal C schließt es, sonst nach 3 Minuten | nicht belegt |
 | **D** | **Hilfsbild** – Belegung der Tasten, Version, Zustand des Pi; noch einmal D schließt es, sonst nach 3 Minuten | **Ausschalten** – fährt den Pi herunter (`systemctl poweroff`), das Ausschaltbild erscheint; die LED bleibt an |
 
 - **Langer Druck:** Wer eine Taste länger als 1 Sekunde hält, sieht die **LED blinken** – das heißt „langer Druck läuft“. **Loslassen vor 5 Sekunden bricht ab**, es passiert nichts. Nach 5 Sekunden löst die Aktion aus, noch bevor man loslässt. Bei **A lang** blinkt die LED danach dreimal kurz (Update gestartet) oder zweimal lang (nicht gestartet: nicht eingerichtet oder läuft schon).
 - **Nachts** (im Nachtbild des Dashboards) tun die Tasten nichts – auch nicht lang, damit nachts nichts versehentlich ausgelöst wird.
 - Die **LED** des Boards leuchtet, solange das Display arbeitet. Tasten, die in dieser Zeit gedrückt werden, zählen nicht.
-- Hilfsbild (D) gehört zum **Tagesdashboard ab Version 1.49** (die Adresse mit QR-Code und die Zusatzzeilen ab 1.50), die Wetterseite (B) ab **1.56**. Ohne diese Versionen zeichnet A zwar das Display neu, aber aus dem Bild-Cache (also dasselbe Bild); B zeigt dann nur das normale Bild.
+- Hilfsbild (D) gehört zum **Tagesdashboard ab Version 1.49** (die Adresse mit QR-Code und die Zusatzzeilen ab 1.50), die Wetterseite (B) ab **1.56**, das ruhige Bild (C) ab **1.57**. Ohne diese Versionen zeichnet A zwar das Display neu, aber aus dem Bild-Cache (also dasselbe Bild); B und C zeigen dann nur das normale Bild.
 - **Seit 1.1 löst eine Taste beim Loslassen aus**, nicht mehr beim Drücken (sonst ließe sich „kurz“ nicht von „lang“ unterscheiden). Bei einem kurzen Tippen merkst du das nicht.
 
 ## Voraussetzungen
 
-- Raspberry Pi mit Inky Impression 7,3″ und laufendem InkyPi (Weboberfläche auf Port 80), Tagesdashboard 1.56 (Wetterseite; Hilfsbild ab 1.49).
+- Raspberry Pi mit Inky Impression 7,3″ und laufendem InkyPi (Weboberfläche auf Port 80), Tagesdashboard 1.57 (ruhiges Bild; Wetterseite ab 1.56, Hilfsbild ab 1.49).
 - `gpiod` 2.x in InkyPis Python-Umgebung (`/usr/local/inkypi/venv_inkypi`): derselbe Weg wie beim Tastentest; fehlt es, meldet es die Prüfung bei der Installation.
 - Der Tastentest (Leitungen 5, 6, 16, 24 und LED 13) war bei dir erfolgreich – das ist die Grundlage.
 
